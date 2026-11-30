@@ -1,0 +1,234 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #121212;
+    color: #f5f5f5;
+    line-height: 1.6;
+}
+
+/*    */
+.black-bar {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    padding: 12px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/*   */
+.white-nav {
+    background-color: #ffffff;
+    position: sticky;
+    top: 0;
+    width: 100%;
+    padding: 15px 5%;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.white-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.white-nav a {
+    color: #1a1a1a;
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.3s ease;
+}
+
+.white-nav a:hover {
+    color: #e67e22;
+}
+
+/*       */
+.main-car-img,
+#car-img {
+    width: 100%;
+    height: auto;
+    max-height: 75vh;
+    object-fit: contain;
+    background-color: #121212;
+    display: block;
+    margin: 0 auto;
+}
+
+/*  */
+.car-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0 15px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    padding: 10px 26px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: 2px solid #e67e22;
+    background-color: transparent;
+    color: #ffffff;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.tab-btn:hover,
+.tab-btn.active {
+    background-color: #e67e22;
+    color: #ffffff;
+}
+
+.section-title {
+    text-align: center;
+    margin: 20px 0;
+    font-size: 1.8rem;
+    color: #ffffff;
+}
+
+/*     */
+.cars-grid {
+    max-width: 1200px;
+    margin: 0 auto 50px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.car-card {
+    background-color: #1e1e1e;
+    border: 1px solid #2e2e2e;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.car-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(230, 126, 34, 0.25);
+}
+
+.car-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    background-color: #161616;
+    display: block;
+}
+
+.car-info {
+    padding: 15px;
+}
+
+.car-info h3 {
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+    color: #ffffff;
+}
+
+.car-info p {
+    font-size: 0.9rem;
+    color: #bbbbbb;
+    margin-bottom: 12px;
+}
+
+.card-btn {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #e67e22;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.card-btn:hover {
+    background-color: #cf6d17;
+}
+
+/*  About */
+.about-section {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 35px 20px;
+    text-align: center;
+    background-color: #1a1a1a;
+    border-radius: 12px;
+}
+
+.about-section h2 {
+    color: #e67e22;
+    margin-bottom: 10px;
+}
+
+.about-section p {
+    color: #cccccc;
+}
+
+/*   */
+.book-section {
+    max-width: 500px;
+    margin: 40px auto 60px;
+    padding: 30px 20px;
+    background-color: #1a1a1a;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.book-section h2 {
+    color: #e67e22;
+    margin-bottom: 18px;
+}
+
+.book-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.book-section input {
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #333;
+    background-color: #252525;
+    color: #fff;
+    font-size: 1rem;
+}
+
+.book-section button {
+    padding: 12px;
+    background-color: #e67e22;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.book-section button:hover {
+    background-color: #cf6d17;
+}
+
+.form-msg {
+    margin-top: 12px;
+    color: #4cd137;
+    font-weight: bold;
+}

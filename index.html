@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto cars</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!--  
+     -->
+    <div class="black-bar">
+        <h2>Auto cars</h2>
+        <p>📞 Hotline: 01019187905</p>
+    </div>
+
+    <header class="white-nav">
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#cars-gallery" onclick="showCar('kia')">Kia Soul</a></li>
+                <li><a href="#cars-gallery" onclick="showCar('bmw')">BMW</a></li>
+                <li><a href="#cars-gallery" onclick="showCar('mercedes')">Mercedes</a></li>
+                <li><a href="#book">Book Now</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <img id="car-img" src="https://hips.hearstapps.com/autoweek/assets/s3fs-public/120219951.jpg" alt="Car Image" class="main-car-img">
+
+        <div id="cars-gallery" class="car-tabs">
+            <button type="button" class="tab-btn active" onclick="showCar('kia', this)">Kia Soul</button>
+            <button type="button" class="tab-btn" onclick="showCar('bmw', this)">BMW</button>
+            <button type="button" class="tab-btn" onclick="showCar('mercedes', this)">Mercedes</button>
+        </div>
+
+        <h2 id="brand-heading" class="section-title">Kia Soul Models (4 Cars)</h2>
+        <div id="cars-grid" class="cars-grid"></div>
+
+        <!--  About -->
+        <section id="about" class="about-section">
+            <h2>About Auto Cars</h2>
+            <p>Welcome to Auto Cars showroom. Choose your dream car from our collection and explore 4 different models for each brand.</p>
+        </section>
+
+        <section id="book" class="book-section">
+            <h2>Book a Test Drive / Inquiry</h2>
+            <form id="booking-form">
+                <input type="text" id="user-name" placeholder="Your Name" required>
+                <input type="tel" id="user-phone" placeholder="Your Phone Number" required>
+                <input type="text" id="selected-car-input" placeholder="Selected Car (e.g. Kia Soul)" readonly>
+                <button type="submit">Send Request</button>
+            </form>
+            <p id="form-msg" class="form-msg"></p>
+        </section>
+
+    </div>
+
+    <script>
+        const carsDatabase = {
+            kia: {
+                title: "Kia Soul Models",
+                mainImage: "https://hips.hearstapps.com/autoweek/assets/s3fs-public/120219951.jpg",
+                models: [
+                    {
+                        name: "Kia Soul 1",
+                        specs: "Automatic • 1.6L • Compact SUV",
+                        img: "https://arabic.sport360.com/wp-content/uploads/articles4/media-14527.jpg" //    
+                    },
+                    {
+                        name: "Kia Soul 2",
+                        specs: "Automatic • Panoramic Roof • Smart Key",
+                        img: "https://hips.hearstapps.com/autoweek/assets/s3fs-public/120219951.jpg" //    
+                    },
+                    {
+                        name: "Kia Soul 3",
+                        specs: "Automatic • Sport Trim • LED Lights",
+                        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4J8HlhBiWfWaSTYvyLUVMM3HY9gikpozwSbAHmXt4kw&s=10" //    
+                    },
+                    {
+                        name: "Kia Soul 4",
+                        specs: "Automatic • Full Option • Touch Screen",
+                        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZU1bIYdh3DeAvfcrQumU6IdX62-QsQsmDeuBVlPpiNg&s=10" //    
+                    }
+                ]
+            },
+            bmw: {
+                title: "BMW Models",
+                // مكان لينك الصورة الكبيرة لـ BMW:
+                mainImage: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCLcoh0DibLQl5sstNIFvwR5MP51EXkkPqhe36TOplag&s=10",
+                models: [
+                    {
+                        name: "BMW Model 1",
+                        specs: "Automatic • TwinPower Turbo • Sedan",
+                        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTccuMYjTTDan_cmjK9S42Xcd1UIk1GGX2Sf4TPp3ESZw&s=10" //   
+                    },
+                    {
+                        name: "BMW Model 2",
+                        specs: "Automatic • M-Sport Package • Leather",
+                        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShkPL43aNg1CUfEA7iJZVdFe0rkhejq2nDWf0vmXPwZQ&s=10" //   
+                    },
+                    {
+                        name: "BMW Model 3",
+                        specs: "Automatic • X-Series SUV • AWD",
+                        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRabbuMBh6LRVv2fY5QRal593Ek41ba8cD4SELT30zkMw&s=10" //   
+                    },
+                    {
+                        name: "BMW Model 4",
+                        specs: "Automatic • Executive Trim • Sunroof",
+                        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTBku3vZl2djbDhmCUzCuEtnVcNUP3vT6qS4mfOc7jLQ&s=10" //   
+                    }
+                ]
+            },
+            mercedes: {
+                title: "Mercedes Models",
+                // مكان لينك الصورة الكبيرة لـ Mercedes:
+                mainImage: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPI7S1XDhRlyo5oqkhy4RxtzUCqRosTLHOYhxicP8TRg&s=10",
+                models: [
+                    {
+                        name: "Mercedes Model 1",
+                        specs: "Automatic • Avantgarde • Luxury Sedan",
+                        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWobwkBmnlSwqgY3I2zzIhPDPWiOkkuqUlGjsiTv6X7w&s=10" //   
+                    },
+                    {
+                        name: "Mercedes Model 2",
+                        specs: "Automatic • AMG Line • Ambient Light",
+                        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHcoQ601R8DR5v39-xmJDTZ3r5ftT7H5n3T357Zgh6cw&s=10" //   
+                    },
+                    {
+                        name: "Mercedes Model 3",
+                        specs: "Automatic • GLC SUV • 4MATIC",
+                        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOdV12n1dHkAXwPM6qskYnHqLyg2-7ABty2Inm9AC7bg&s=10" //   
+                    },
+                    {
+                        name: "Mercedes Model 4",
+                        specs: "Automatic • Coupe Design • Full Option",
+                        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ18JhGWrd4DiFGgopndQ5eSpla2ra2aBAeJFN0IeQrIw&s=10" //
+                    }
+                ]
+            }
+        };
+
+        function showCar(brand, clickedBtn = null) {
+            const brandData = carsDatabase[brand];
+            if (!brandData) return;
+
+            const mainImg = document.getElementById("car-img");
+            if (mainImg) mainImg.src = brandData.mainImage;
+
+            const heading = document.getElementById("brand-heading");
+            if (heading) heading.textContent = brandData.title;
+
+            const allTabs = document.querySelectorAll(".tab-btn");
+            allTabs.forEach(btn => btn.classList.remove("active"));
+
+            if (clickedBtn) {
+                clickedBtn.classList.add("active");
+            } else {
+                const matchingBtn = Array.from(allTabs).find(btn => {
+                    const attr = btn.getAttribute("onclick") || "";
+                    return attr.includes(`'${brand}'`);
+                });
+                if (matchingBtn) matchingBtn.classList.add("active");
+            }
+
+            const grid = document.getElementById("cars-grid");
+            if (grid) {
+                grid.innerHTML = brandData.models.map(car => `
+                    <div class="car-card">
+                        <img src="${car.img}" alt="${car.name}">
+                        <div class="car-info">
+                            <h3>${car.name}</h3>
+                            <p>${car.specs}</p>
+                            <button type="button" class="card-btn" onclick="bookThisCar('${car.name}')">Select & Book</button>
+                        </div>
+                    </div>
+                `).join("");
+            }
+        }
+
+        function bookThisCar(carName) {
+            const carInput = document.getElementById("selected-car-input");
+            if (carInput) carInput.value = carName;
+            const bookSection = document.getElementById("book");
+            if (bookSection) bookSection.scrollIntoView({ behavior: "smooth" });
+        }
+
+        const bookingForm = document.getElementById("booking-form");
+        if (bookingForm) {
+            bookingForm.addEventListener("submit", function (e) {
+                e.preventDefault();
+                const userName = document.getElementById("user-name").value;
+                const carName = document.getElementById("selected-car-input").value || "a car";
+                document.getElementById("form-msg").textContent = `Thank you ${userName}! Your request for ${carName} has been received.`;
+                this.reset();
+            });
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            showCar("kia");
+        });
+    </script>
+</body>
+
+</html>
